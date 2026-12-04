@@ -18,6 +18,7 @@ import {
 } from "lucide-react";
 import "./App.css";
 
+import CO2Calculator from "./CO2Calculator";
 const API_BASE = "http://localhost:5000/api/bmtc";
 
 function normalizeStop(item) {
@@ -46,7 +47,7 @@ function App() {
   const [error, setError] = useState("");
   const [searched, setSearched] = useState(false);
   const [expandedRoute, setExpandedRoute] = useState(null);
-
+  const [selectedRouteDistance, setSelectedRouteDistance] = useState(null);
   useEffect(() => {
     async function loadStops() {
       try {
@@ -606,6 +607,16 @@ function App() {
     )}
   </span>
 </div>
+                      {distanceKm !== null && (
+                        <button
+                          type="button"
+                          onClick={() =>
+                            setSelectedRouteDistance(distanceKm)
+                          }
+                        >
+                          Calculate CO₂ for this BMTC route
+                        </button>
+                      )}
 
                       {isExpanded && (
                         <div className="stop-details">
@@ -678,6 +689,10 @@ function App() {
             </div>
           </section>
         )}
+        <CO2Calculator
+  distanceKm={selectedRouteDistance}
+  defaultVehicleType="bus_diesel"
+/>
 
         <footer className="footer">
           <div className="footer-brand">

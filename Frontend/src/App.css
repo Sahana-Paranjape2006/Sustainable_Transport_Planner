@@ -996,3 +996,69 @@ main {
   flex-wrap: wrap;
   gap: 14px 22px;
 }
+/* CO2 Emission Calculator */
+.co2-calculator {
+  max-width: 850px;
+  margin: 40px auto;
+  padding: 30px;
+  background: #ffffff;
+  border: 1px solid #dce8df;
+  border-radius: 16px;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.06);
+}
+
+.co2-calculator h2 {
+  color: #176b45;
+  margin-bottom: 10px;
+}
+
+.co2-calculator form {
+  display: grid;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.co2-calculator label {
+  font-weight: 600;
+  color: #333333;
+}
+
+.co2-calculator input,
+.co2-calculator select {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #cbd5ce;
+  border-radius: 8px;
+  font-size: 15px;
+  box-sizing: border-box;
+}
+
+.co2-calculator button {
+  padding: 13px;
+  border: none;
+  border-radius: 8px;
+  background: #198754;
+  color: white;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.co2-calculator button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.co2-result {
+  margin-top: 25px;
+  padding: 20px;
+  background: #eaf7ef;
+  border-radius: 12px;
+  color: #174d32;
+}
+
+@media (max-width: 600px) {
+  .co2-calculator {
+    margin: 20px 10px;
+    padding: 20px;
+  }
+}
