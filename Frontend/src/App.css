@@ -996,3 +996,36 @@ main {
   flex-wrap: wrap;
   gap: 14px 22px;
 }
+
+/* BMTC Crowd Assessment */
+.crowd-assessment {
+  margin: 16px 0;
+  padding: 16px;
+  border: 1px solid #dbe3ec;
+  border-radius: 10px;
+  background: #f8fafc;
+}
+
+.crowd-assessment h4 {
+  margin: 0 0 12px;
+  font-size: 16px;
+  color: #1e293b;
+}
+
+.crowd-result {
+  margin-top: 10px;
+  padding: 12px;
+  border-radius: 8px;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+}
+
+.crowd-result strong {
+  color: #1e293b;
+}
+
+.crowd-result p {
+  margin: 7px 0 0;
+  font-size: 14px;
+  color: #475569;
+}

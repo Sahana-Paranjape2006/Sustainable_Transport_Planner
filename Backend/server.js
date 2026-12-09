@@ -5,6 +5,10 @@ const dotenv = require("dotenv");
 const fs = require("fs");
 const path = require("path");
 const csv = require("csv-parser");
+const {
+  loadBmtcCrowdData,
+  unavailableAssessment
+} = require("./bmtc_crowd_analysis");
 
 dotenv.config();
 
@@ -27,6 +31,8 @@ let stopIndex = new Map();
 let sharedStops = new Set();
 let stopCoordinates = new Map();
 let dataLoaded = false;
+let crowdAnalyzer = null;
+let crowdAnalyzerError = null;
 
 // --------------------------------------------------
 // BASIC CSV HELPERS
@@ -768,8 +774,35 @@ app.get("/api/bmtc/routes", (req, res) => {
   }
 
   const journeys = findJourneys(from, to);
-  const bestJourney = journeys[0] || null;
-  const recommendations = journeys.slice(1, 25);
+  const returnedJourneys = journeys.slice(0, 25).map((journey) => {
+    let crowdAssessment;
+
+    if (!crowdAnalyzer) {
+      crowdAssessment = unavailableAssessment(
+        journey,
+        crowdAnalyzerError
+          ? `BMTC crowd data could not be loaded: ${crowdAnalyzerError}`
+          : "BMTC crowd data is not available."
+      );
+    } else {
+      try {
+        crowdAssessment = crowdAnalyzer.assessRoute(journey);
+      } catch (error) {
+        console.error("BMTC crowd assessment error:", error);
+        crowdAssessment = unavailableAssessment(
+          journey,
+          "The BMTC crowd assessment could not be completed."
+        );
+      }
+    }
+
+    return {
+      ...journey,
+      crowd_assessment: crowdAssessment
+    };
+  });
+  const bestJourney = returnedJourneys[0] || null;
+  const recommendations = returnedJourneys.slice(1);
 
   res.json({
     success: true,
@@ -779,7 +812,7 @@ app.get("/api/bmtc/routes", (req, res) => {
     totalFound: journeys.length,
     bestRoute: bestJourney,
     recommendations,
-    routes: journeys.slice(0, 25),
+    routes: returnedJourneys,
     sortOrder: "Shortest estimated geographic distance first; then fewer transfers and stops",
     distanceNote: "Distance is estimated from stop coordinates using straight-line segments, not actual road distance.",
     message: journeys.length
@@ -796,6 +829,20 @@ async function startServer() {
   try {
     await loadStopCoordinates();
     await loadRouteData();
+
+    try {
+      crowdAnalyzer = await loadBmtcCrowdData();
+      console.log(
+        "BMTC crowd analysis loaded:",
+        crowdAnalyzer.getStats()
+      );
+    } catch (error) {
+      crowdAnalyzerError = error.message;
+      console.error(
+        "BMTC crowd analysis unavailable; route planning will continue:",
+        error.message
+      );
+    }
 
     app.listen(PORT, () => {
       console.log(`Backend running at http://localhost:${PORT}`);

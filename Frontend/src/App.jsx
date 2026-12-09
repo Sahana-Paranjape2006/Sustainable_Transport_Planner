@@ -520,6 +520,53 @@ function App() {
                           />
                         </button>
                       </div>
+                      
+
+{route.crowd_assessment && (() => {
+  const assessment = route.crowd_assessment;
+
+  const synthetic = 
+    assessment.synthetic_assessment?.status === "available"
+      ? assessment.synthetic_assessment
+      : assessment.metric === "synthetic_average_occupancy_percentage" &&
+          assessment.status === "available"
+        ? assessment
+        : null;
+
+  const overall = synthetic ?? (
+    assessment.status === "available" ? assessment : null
+  );
+
+  return (
+    <div className="crowd-assessment">
+      <h4>Crowd Analysis</h4>
+
+      {overall ? (
+        <div className="crowd-result">
+          <p>
+            Overall Crowd Level:{" "}
+            <strong>{overall.crowd_level}</strong>
+          </p>
+
+          <p>
+            Assessment Coverage:{" "}
+            <strong>{overall.coverage_percentage}%</strong>
+          </p>
+
+          <p>
+            Stops Assessed:{" "}
+            <strong>
+              {overall.matched_demand_stops} / {overall.total_route_stops}
+            </strong>
+          </p>
+        </div>
+      ) : (
+        <p>Crowd assessment unavailable for this route.</p>
+      )}
+    </div>
+  );
+})()}
+
 
                       <div className="route-metrics">
                         <div>

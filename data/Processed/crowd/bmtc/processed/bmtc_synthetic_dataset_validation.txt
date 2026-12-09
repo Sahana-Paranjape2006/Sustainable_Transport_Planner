@@ -1,0 +1,22 @@
+BMTC PASSENGER-DEMAND DATASET VALIDATION
+========================================
+CSV records: 50,000
+Routes with trips: 4,416
+Routes represented: 4,416
+Routes without trips: 18
+Unique stops in GTFS stops.txt: 9,960
+Unique stops represented: 9,948
+Trips in GTFS trips.txt: 57,836
+Trips represented: 27,824
+Valid GTFS stop-time rows: 1,540,686
+Duplicate trip-stop keys: 0
+Blank values: 0
+Invalid occupancy values: 0
+Invalid capacity/passenger-load values: 0
+Incorrect crowd labels: 0
+LOW records: 3,465
+MEDIUM records: 23,688
+HIGH records: 22,847
+
+Passenger-demand and occupancy values are simulated estimates.
+See the metadata JSON for details and limitations.

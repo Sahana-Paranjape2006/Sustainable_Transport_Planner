@@ -1,0 +1,44 @@
+{
+  "dataset_name": "bmtc_synthetic_passenger_demand_50000.csv",
+  "record_count": 50000,
+  "record_grain": "one dated GTFS trip-stop passenger-demand observation",
+  "routes_in_routes_txt": 4434,
+  "routes_with_trips": 4416,
+  "routes_represented": 4416,
+  "routes_without_trips": [
+    "1700",
+    "2102",
+    "2185",
+    "2205",
+    "2216",
+    "2226",
+    "2248",
+    "6013",
+    "6091",
+    "6471",
+    "6514",
+    "7129",
+    "8110",
+    "8431",
+    "8522",
+    "8525",
+    "8798",
+    "9551"
+  ],
+  "unique_stops_in_stops_txt": 9960,
+  "unique_stops_represented": 9948,
+  "trips_in_trips_txt": 57836,
+  "trips_represented": 27824,
+  "valid_gtfs_stop_time_rows": 1540686,
+  "observation_date_range": [
+    "2026-10-01",
+    "2026-10-30"
+  ],
+  "random_seed": 20261204,
+  "crowd_thresholds": {
+    "LOW": "occupancy below 33.33%",
+    "MEDIUM": "occupancy at least 33.33% and below 66.67%",
+    "HIGH": "occupancy at least 66.67%"
+  },
+  "data_quality_note": "Passenger counts, boarding counts, alighting counts, bus capacities and occupancy values are simulated estimates for development/testing, not observed BMTC passenger measurements. Boarding and alighting counts are per-stop estimates and are not sequentially reconciled trip loads."
+}
