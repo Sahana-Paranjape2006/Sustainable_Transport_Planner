@@ -613,8 +613,16 @@ async function loadBmtcCrowdData() {
     }
   }
 
-  
+  const scheduledTripCache = new Map();
+
 function matchScheduledTrip(legStops, routeId) {
+  const cacheKey = `${routeId}|${legStops
+    .map(normalizeStopName)
+    .join("|")}`;
+  if (scheduledTripCache.has(cacheKey)) {
+    return scheduledTripCache.get(cacheKey);
+  }
+
   const allowedStopIds = legStops.map(
     (stopName) =>
       stopIdsByName.get(normalizeStopName(stopName))
@@ -656,11 +664,13 @@ function matchScheduledTrip(legStops, routeId) {
   }
 
   if (matches.length === 0) {
-    return {
+    const result = {
       status: "unavailable",
       reason:
         "No scheduled GTFS trip matches the proposed ordered stop sequence."
     };
+    scheduledTripCache.set(cacheKey, result);
+    return result;
   }
 
   // Treat trips with the same complete stop sequence and
@@ -679,17 +689,21 @@ function matchScheduledTrip(legStops, routeId) {
   }
 
   if (distinctPatterns.size > 1) {
-    return {
+    const result = {
       status: "ambiguous",
       reason:
         "Multiple distinct GTFS stop patterns match the proposed leg."
     };
+    scheduledTripCache.set(cacheKey, result);
+    return result;
   }
 
-  return {
+  const result = {
     status: "verified",
     ...distinctPatterns.values().next().value
   };
+  scheduledTripCache.set(cacheKey, result);
+  return result;
 }
 
   function createSyntheticStopAssessment(
